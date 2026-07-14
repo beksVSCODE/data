@@ -386,30 +386,6 @@ testovoe/
 └── README.md
 ```
 
-## Публикация в GitLab
-
-Репозиторий уже инициализирован (`git init`) и в нём один коммит — только исходники
-(~130 КБ): `.gitignore` отсекает данные с SFTP, `metabase.jar`, portable JRE, локальную
-БД Metabase и все файлы с реальными паролями (`credentials.local.md`, `sftp.json`).
-
-Дальше — создать пустой проект на GitLab (без README/license от самого GitLab, чтобы
-не ловить конфликт при первом push) и подключить его как remote:
-
-```powershell
-git remote add origin https://gitlab.com/<namespace>/<project>.git
-git branch -M main
-git push -u origin main
-```
-
-Перед пушем стоит ещё раз проверить, что секреты не проскочили:
-
-```powershell
-git log --all -p | Select-String "PharmBI2023secure|F3LmOBb1mMVknXOJn5yQ|rabochiiakkaunt18"
-```
-
-Если эта команда ничего не находит — можно пушить. Если репозиторий на GitLab
-публичный, самим GitLab-проектом стоит поделиться, а `credentials.local.md` передать
-тем, кому нужно, отдельно (почта/чат/менеджер паролей) — он специально не в git.
 
 ## Учётные данные (только локальная разработка)
 
