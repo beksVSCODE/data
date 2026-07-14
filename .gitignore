@@ -1,0 +1,32 @@
+# Секреты и реквизиты — реальные значения не должны попадать в git
+credentials.local.md
+sftp.json
+.env
+.env.*
+
+# Исходные данные с SFTP (~3,3 ГБ)
+data/
+
+# Metabase — тяжёлые скачанные бинарники и локальное состояние
+metabase/metabase.jar
+metabase/jdk-*/
+metabase/plugins/
+metabase/metabase.db.mv.db
+metabase/metabase.db.trace.db
+metabase/metabase.log
+metabase/session.txt
+
+# ETL runtime-логи
+etl/load_log.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / редакторы
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
